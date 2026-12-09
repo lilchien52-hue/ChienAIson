@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>CHIẾN AI — Robot Devil</title>
+<style>
+:root{--bg:#09090d;--panel:#121219;--panel2:#191922;--line:#292936;--red:#ff344d;--muted:#9999aa;--white:#f4f4f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#3a101b 0,transparent 28%),var(--bg);color:var(--white);font:15px system-ui, sans-serif}
+header{position:sticky;top:0;z-index:2;background:#0c0c12ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#37101a,#17171f);border:1px solid #792838;display:grid;place-items:center;font-size:25px;box-shadow:0 0 22px #ff344d22}
+.brand{font-weight:900;letter-spacing:1.5px}.brand span{color:var(--red)}.sub{font-size:11px;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:16px;display:grid;gap:14px}
+.hero{padding:18px;border:1px solid #55202c;border-radius:20px;background:linear-gradient(120deg,#241018,#121219 70%);display:flex;align-items:center;gap:15px}
+.devillogo{font-size:48px;filter:drop-shadow(0 0 12px #ff344d66)}h1{font-size:20px;margin:0 0 4px}.hero p{margin:0;color:#c1bac2;font-size:13px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.pill{font-size:11px;padding:5px 9px;border:1px solid #51303a;border-radius:99px;color:#ffc1ca}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px}
+.card h2{font-size:14px;margin:0 0 11px;letter-spacing:.4px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+select,textarea,input{width:100%;background:#0c0c12;color:var(--white);border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;outline:none}
+select:focus,textarea:focus,input:focus{border-color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{resize:vertical;min-height:110px;font-family:ui-monospace,monospace;font-size:13px;line-height:1.5}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--red);color:white;font-weight:800;cursor:pointer}
+button.secondary{background:#252530;border:1px solid #3b3b49;color:#eee}
+button:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#chat{display:flex;flex-direction:column;gap:10px;min-height:120px;max-height:48vh;overflow:auto}
+.msg{padding:12px;border-radius:13px;max-width:96%;white-space:pre-wrap;line-height:1.5;font-size:14px}
+.user{align-self:flex-end;background:#3a1721;border:1px solid #713040}
+.assistant{align-self:flex-start;background:#1b1b25;border:1px solid #30303d}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#09090e;border:1px solid #343441;border-radius:10px;padding:12px;font-size:12px;color:#d8e6ff}
+.status{color:var(--muted);font-size:12px;margin-top:8px}
+footer{text-align:center;color:#777786;font-size:11px;padding:10px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{align-items:flex-start}.devillogo{font-size:40px}}
+</style>
+</head>
+<body>
+<header><div class="logo">😈</div><div><div class="brand">CHIẾN <span>AI</span></div><div class="sub">ROBOT DEVIL · PERSONAL CODING ASSISTANT</div></div></header>
+<main>
+<section class="hero"><div class="devillogo">👿</div><div><h1>Xin chào, lập trình viên.</h1><p>Viết code · Tìm lỗi · Sửa code · Giải thích bằng tiếng Việt.</p><div class="pills"><span class="pill">LUA</span><span class="pill">PYTHON</span><span class="pill">JAVASCRIPT</span><span class="pill">HTML/CSS</span></div></div></section>
+<section class="card">
+<h2>01 / PHÒNG LÀM VIỆC</h2>
+<div class="grid"><div><label>Ngôn ngữ</label><select id="lang"><option>Lua</option><option>Python</option><option>JavaScript</option><option>HTML/CSS</option></select></div><div><label>Yêu cầu</label><select id="mode"><option value="write">Viết code mới</option><option value="debug">Tìm lỗi và sửa code</option><option value="explain">Giải thích code</option><option value="review">Đánh giá và tối ưu</option></select></div></div>
+<label style="margin-top:12px">Mô tả nhiệm vụ</label><textarea id="prompt" placeholder="Ví dụ: Viết một hệ thống cửa tự động trong Roblox Studio bằng Lua..."></textarea>
+<label style="margin-top:12px">Code hiện tại (nếu có)</label><textarea id="code" placeholder="Dán code cần sửa hoặc giải thích vào đây..."></textarea>
+<div class="actions"><button id="send">GỬI CHO CHIẾN AI ↗</button><button class="secondary" id="clear">Xóa nội dung</button></div><div class="status" id="status">Sẵn sàng · Code chỉ được phân tích, không tự động thực thi.</div>
+</section>
+<section class="card"><h2>02 / HỘI THOẠI</h2><div id="chat"><div class="msg assistant">Mình là CHIẾN AI. Hãy chọn ngôn ngữ, mô tả nhiệm vụ và gửi yêu cầu. Mình sẽ trả lời bằng tiếng Việt, trình bày code rõ ràng và giải thích từng phần.</div></div></section>
+<section class="card"><h2>03 / QUY TẮC & PHONG CÁCH CỦA BẠN</h2><label>Ghi chú quy tắc lập trình (được lưu trên trình duyệt này)</label><textarea id="rules" placeholder="Ví dụ: Đặt tên biến dễ hiểu; thụt lề 4 dấu cách; chú thích bằng tiếng Việt; ưu tiên code dễ đọc..."></textarea><div class="actions"><button class="secondary" id="saveRules">Lưu quy tắc</button><span class="status" id="saved"></span></div></section>
+<footer>CHIẾN AI · Bản khởi đầu · Không chạy code người dùng trực tiếp trong trình duyệt.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let history=[];
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;return d}
+$('rules').value=localStorage.getItem('chien_rules')||'';
+$('saveRules').onclick=()=>{localStorage.setItem('chien_rules',$('rules').value);$('saved').textContent='Đã lưu trên thiết bị này.'};
+$('clear').onclick=()=>{$('prompt').value='';$('code').value=''};
+$('send').onclick=async()=>{
+ const prompt=$('prompt').value.trim(); if(!prompt){$('status').textContent='Hãy nhập mô tả nhiệm vụ trước.';return}
+ const btn=$('send');btn.disabled=true;$('status').textContent='CHIẾN AI đang xử lý...';
+ const payload={language:$('lang').value,mode:$('mode').value,prompt,code:$('code').value,rules:$('rules').value,history};
+ addMsg(prompt+( $('code').value?'\n\n[Đã đính kèm code]':''),'user');
+ try{
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Lỗi máy chủ');
+  addMsg(data.answer||'Không nhận được nội dung trả lời.','assistant');
+  history.push({role:'user',content:prompt+'\n'+$('code').value},{role:'assistant',content:data.answer||''});history=history.slice(-12);
+  $('status').textContent='Hoàn tất.';
+ }catch(e){addMsg('Chưa kết nối được AI: '+e.message+'\nKiểm tra máy chủ Python và API key.','assistant');$('status').textContent='Chưa kết nối máy chủ.'}
+ finally{btn.disabled=false}
+};
+</script>
+</body></html>
